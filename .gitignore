@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Base de datos generada (se recrea con: make seed)
+data/compras.db
+
+# Terraform: nunca subir el estado ni los plugins descargados
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+tfplan
+
+# Secretos locales
+.env
+
+# Archivos temporales de Word
+~$*

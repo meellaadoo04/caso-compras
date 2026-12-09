@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agente-compras"
+version = "0.1.0"
+description = "Agente de compras: reglas deterministas en código + LLM solo para redactar (caso ficticio)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+# make install instala este grupo: lo necesario para ejecutar los tests.
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",  # lo necesita TestClient de FastAPI
+]
+# Solo hace falta si se usa un modelo real de Azure OpenAI (LLM_PROVEEDOR=azure_openai).
+azure = [
+    "openai>=1.30",
+]
+# Solo hace falta para convertir la guía a Word (make docs).
+docs = [
+    "python-docx>=1.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
